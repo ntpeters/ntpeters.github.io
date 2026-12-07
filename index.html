@@ -2,58 +2,75 @@
 <html>
 <head>
 <meta charset="utf-8" />
-<title>Nathan Peterson</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- The site has its own light and dark themes, so opt out of Dark Reader and browser auto-dark -->
+<meta name="color-scheme" content="light dark" />
+<meta name="darkreader-lock" />
+<script>
+    // Apply a saved manual theme choice before the page paints (avoids a flash of the wrong theme).
+    try {
+        var savedTheme = localStorage.getItem("theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+            document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+    } catch (e) {}
+</script>
+<title>Nate Peterson</title>
 <link href="favicon.ico" rel="shortcut icon">
 
 <link href="style.css" rel="stylesheet" />
 
-<link href='http://fonts.googleapis.com/css?family=Dosis' rel='stylesheet' type='text/css'>
 
 </head>
 <body>
 
+<button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="5"/>
+        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+    </svg>
+</button>
+
 <div id="links" class="links">
-    <p>Nathan Peterson</p>
+    <p>Nate Peterson</p>
     <nav>
         <ul>
-            <li>
+            <li class="linkedin">
                 <a href="http://www.linkedin.com/in/ntpeters">
-                    <div id="linkedin" class="linkedin">
-                        <span>LinkedIn</span>
-                    </div>
+                    <span class="icon"></span>
+                    <span class="label">LinkedIn</span>
                 </a>
             </li>
-            <li>
+            <li class="github">
                 <a href="http://www.github.com/ntpeters">
-                    <div id="github" class="github">
-                        <span>GitHub</span>
-                    </div>
+                    <span class="icon"></span>
+                    <span class="label">GitHub</span>
                 </a>
             </li>
-            <li>
-                <a href="http://www.twitter.com/pseudopsyche">
-                    <div id="twitter" class="twitter">
-                        <span>Twitter</span>
-                    </div>
-                </a>
-            </li>
-            <li class="row2">
+            <li class="resume">
                 <a href="Nathan_Peterson_Resume.pdf">
-                    <div id="resume" class="resume">
-                        <span>Resume</span>
-                    </div>
-                </a>
-            </li>
-            <li class="row2">
-                <a href="mailto:ntpeters@mtu.edu">
-                    <div id="contact" class="contact">
-                        <span>Contact</span>
-                    </div>
+                    <span class="icon"></span>
+                    <span class="label">Resume</span>
                 </a>
             </li>
         </ul>
     </nav>
 </div>
+
+<script>
+    // Switch to the opposite of the theme currently showing, and remember the choice.
+    document.getElementById("theme-toggle").addEventListener("click", function () {
+        var root = document.documentElement;
+        var current = root.getAttribute("data-theme") ||
+            (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        var next = current === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+</script>
 
 </body>
 </html>

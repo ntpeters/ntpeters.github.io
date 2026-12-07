@@ -1,94 +1,119 @@
+:root {
+    /* Light theme: deep purple on light lilac (8.2:1 contrast) */
+    --bg: #D9C4EC;
+    --fg: #3B2559;
+    color-scheme: light;
+}
+
+/* Dark theme: the same two colors swapped (same 8.2:1 contrast).
+   Used when the device prefers dark (unless the visitor picked light),
+   or when the visitor picked dark with the toggle. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #3B2559;
+        --fg: #D9C4EC;
+        color-scheme: dark;
+    }
+}
+:root[data-theme="dark"] {
+    --bg: #3B2559;
+    --fg: #D9C4EC;
+    color-scheme: dark;
+}
+
 body {
-    background-color: #BDC3C7;
+    background-color: var(--bg);
+    margin: 0;
+    /* Native UI fonts: San Francisco (Apple), Segoe UI (Windows), Roboto (Android/ChromeOS) */
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--fg);
 }
 
 .links {
     margin: 10% auto 0 auto;
-    width: 534px;
-    height: 500px;
-}
-
-.linkedin {
-    position: absolute; left: 0px; top: -7px; margin: auto;
-}
-
-.github {
-    position: absolute; left: 18px; top: -7px; margin: auto;
-}
-
-.twitter {
-    position: absolute; left: 11px; top: -7px; margin: auto;
-}
-
-.resume {
-    position: absolute; left: -107px; top: -225px; margin: auto;
-}
-
-.contact {
-    position: absolute; left: -252px; top: -225px; margin: auto;
+    padding: 0 16px;
+    text-align: center;
 }
 
 p {
-    margin: auto;
-    width: 83%;
-    height: 85px;
-    font: 65px "Dosis", sans-serif;
-    color: #FFFFFF;
-}
-
-.row2 {
-    position: relative; left: 72px;
-    margin: 90px 20px 0 0;
+    margin: 0 0 28px 0;
+    font-size: clamp(34px, 10vw, 60px);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
 }
 
 nav ul {
     list-style: none;
-    position: relative;
+    margin: 0 auto;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: min(20px, 4vw);
+}
 
-}
-nav ul li {
-    float: left; margin: 0 20px 0 0;
-}
 nav ul li a {
-    display: block; width: 128px; height: 128px;
-}
-nav ul li:nth-child(1) a {
-    background-image: url(linkedin.png); background-repeat: no-repeat;
-}
-nav ul li:nth-child(2) a {
-    background-image: url(github.png); background-repeat: no-repeat;
-}
-nav ul li:nth-child(3) a {
-    background-image: url(twitter.png); background-repeat: no-repeat;
-}
-nav ul li:nth-child(4) a {
-    background-image: url(resume.png); background-repeat: no-repeat;
-}
-nav ul li:nth-child(5) a {
-    background-image: url(contact.png); background-repeat: no-repeat;
-}
-
-nav ul li a span {
-    font: 45px "Dosis", sans-serif;
-    position: absolute; left: 175px; top: 150px; margin: auto;
-    display: none;
-}
-nav ul li a:hover span {
     display: block;
+    color: var(--fg);
+    text-decoration: none;
 }
 
-nav ul li:nth-child(1) a span {
-    color: #FFFFFF;
+nav ul li a .icon {
+    display: block;
+    width: min(128px, 26vw);
+    height: min(128px, 26vw);
+    background-repeat: no-repeat;
+    background-size: contain;
+    transition: opacity 0.15s;
 }
-nav ul li:nth-child(2) a span {
-    color: #FFFFFF;
+nav ul li a:hover .icon,
+nav ul li a:focus .icon {
+    opacity: 0.85;
 }
-nav ul li:nth-child(3) a span {
-    color: #FFFFFF;
+.linkedin .icon { background-image: url(linkedin.png); }
+.github .icon   { background-image: url(github.png); }
+.resume .icon   { background-image: url(resume.png); }
+
+nav ul li a .label {
+    display: block;
+    margin-top: 10px;
+    font-size: clamp(16px, 4.5vw, 22px);
+    font-weight: 400;
+    letter-spacing: 0.03em;
 }
-nav ul li:nth-child(4) a span {
-    color: #FFFFFF;
+
+/* Theme toggle (top right): shows the moon in light mode, the sun in dark mode */
+.theme-toggle {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--fg);
+    cursor: pointer;
+    transition: background-color 0.15s;
 }
-nav ul li:nth-child(5) a span {
-    color: #FFFFFF;
+.theme-toggle:hover {
+    background-color: color-mix(in srgb, var(--fg) 12%, transparent);
+}
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 2px;
+}
+.theme-toggle svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+}
+.theme-toggle .sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .moon { display: none; }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
+    :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
 }
